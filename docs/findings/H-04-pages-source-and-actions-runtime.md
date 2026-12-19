@@ -2,7 +2,7 @@
 
 | Priority | Status | Area | Owner | Opened | Updated |
 |---|---|---|---|---|---|
-| P2 | Workflows bumped to Node 24 actions on `dev` (2026-12-20); `build_type: legacy` on GitHub Pages waits for `main` release | ci | Sahil (setting); agent (workflows) | 2026-11-24 | 2026-12-20 |
+| P2 | Done 2026-12-20: Node 24 actions released on `main`; Pages `build_type` switched to `workflow` | ci | Sahil (setting); agent (workflows) | 2026-11-24 | 2026-12-20 |
 
 ## Finding
 
@@ -21,9 +21,11 @@ deprecated Node 20 runtime.
 
 **2026-12-20:** Verified live `action.yml` `using: node24` (or `composite`) for the latest releases and bumped `.github/workflows/ci.yml` and `.github/workflows/portfolio.yml` on `dev` to `actions/checkout@v7`, `actions/setup-node@v7`, `actions/setup-python@v7`, `actions/cache@v6`, `actions/configure-pages@v6`, `actions/upload-pages-artifact@v5`, and `actions/deploy-pages@v5`. Confirmed `gh api repos/patelsahil2k03/patelsahil2k03.github.io/pages` still returns `build_type: legacy`.
 
+**2026-12-20 (release):** Merged `dev` to `main` as `1718743`. Next.js deploy run 50546822452 finished after the branch build and won. Live checks: `/`, `/case-studies/`, one case-study page, `sitemap.xml`, `robots.txt`, `resume.pdf`, and the AI Catalyst photo all returned 200; recognition images decoded on the live homepage. Then switched Pages to `build_type: workflow`.
+
 ## Next action
 
-After merging `dev` to `main` and running the deploy workflow, switch Pages `build_type` to `workflow` (`gh api -X PUT .../pages -f build_type=workflow`) so the branch build never races Actions.
+None. Watch the next `main` push to confirm only the Next.js workflow deploys.
 
 ## Done when
 
