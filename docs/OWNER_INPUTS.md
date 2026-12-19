@@ -24,10 +24,10 @@ Specifications: images as WebP or JPG, under 500 KB, at 2× the displayed size; 
 
 | # | What | Size / format | Goes into | Default |
 |---|---|---|---|---|
-| B1 | Screenshots or short screen recordings of the strongest work (marketplace search, meal-logging and coach dashboards, FinTech pipeline output), cleaned of client names and data | 1600×1000 WebP, or MP4 under 4 MB | `public/images/projects/`, `image` fields; needed for the visual case studies (U-14) | Diagrams only, no screenshots |
+| B1 | Screenshots or short screen recordings of the client production work (marketplace search, meal-logging and coach dashboards, FinTech pipeline output), cleaned of client names and data (public-repo visuals for Fruit Detection, YOLOv8 aerial birds, and Kanad S.H.I.E.L.D. are already wired) | 1600×1000 WebP, or MP4 under 4 MB | `public/images/projects/`, `image` fields; needed for production studies (U-14) | Diagrams only for client work |
 | B2 | Company logos: Digiflux, L&T Technology Services, L&T, Motorola Solutions (and the client's, if it may be named, see C1) | SVG or 256 px PNG | `public/images/logos/`, `experience.ts` `logo` | No logos |
-| B3 | Award and hackathon photos (Team Star, AI Catalyst, AI-Manthan, Odoo finale) | 1200 px wide | `public/images/achievements/`, `achievements.ts` `image` | No photos |
-| B4 | Certificate badges (NVIDIA, Google Cloud, NPTEL, AWS course) | 400 px PNG | `public/images/certifications/` | Text only |
+| B3 | Award and hackathon photos (Team Star, AI Catalyst, AI-Manthan, Odoo finale) | 1200 px wide | `public/images/achievements/`, `achievements.ts` `image` | Wired 2026-12-20 from LinkedIn post media |
+| B4 | Certificate badges (NVIDIA, Google Cloud, NPTEL, AWS course) | 400 px PNG | `public/images/certifications/` | NPTEL Elite certificate wired 2026-12-20; NVIDIA and Google Cloud still text-only; AWS Academy certificate kept unpublished (`F-18`) |
 | B5 | Which private project repositories, if any, may be made public (so cards can link to code) | — | `projects.ts` `github` | No code links |
 | B6 | Football photos, if the "beyond work" section is wanted | 1200 px | `public/images/football/` | Section omitted |
 | B7 | The original full-resolution file of the presenting photo (the Instasize export is 1302×682), plus the event name and year for its caption | Original camera or organiser file | About section photo | Keep the current studio photo |

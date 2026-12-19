@@ -2,7 +2,7 @@
 
 | Priority | Status | Area | Owner | Opened | Updated |
 |---|---|---|---|---|---|
-| P1 | Edited locally in a separate clone; not pushed | external | Sahil (push, bio, pins) | 2026-10-26 | 2026-10-26 |
+| P1 | Partial local diff in separate clone; full ledger alignment mapped 2026-12-20 | external | Sahil (session in profile repo, push, bio, pins) | 2026-10-26 | 2026-12-20 |
 
 ## Finding
 
@@ -16,9 +16,11 @@ Live `github.com/patelsahil2k03` and `gh api user`; dates checked against the ac
 
 Five stale facts corrected in the local profile-repository clone (awards, dates, AWS wording).
 
+**2026-12-20:** Full cross-check against `docs/CLAIMS_LEDGER.md` found the local clone still needs: remove `"National athlete"` / `"National West Zone"` (`C4`), add SDE II client engagement (`500K+` unique products / `85+` marketplaces / `6` vector indexes, industry descriptor only, `F-30` / `C12`), narrow FinTech mobile claim (`F-19`), separate `93.17%` CNN+LSTM forecasting POC into the Jan–Jun 2024 internship (`F-22`), fix HealthTech `44K+` → `44,500+`, fix Fruit Detection `88%` → `78.56%` validation + repo link (`F-28`), fix `B.E.` → `B.Tech`, fix `70+ teams` → `70+ proposals`, fix AIP paper year `2024` → `2025` with DOIs for both papers, add Odoo Hackathon 2026 (`857 / 20,000+`) and Kanad S.H.I.E.L.D. 2026 (`F-31`), and change `21 Projects` badge. Because `patelsahil2k03` is a separate git repository outside this repo's write guard, apply those edits from a session opened inside `patelsahil2k03`.
+
 ## Next action
 
-Show the diff to the owner; push with its own yes using the personal host alias. Draft a bio and location line and a pin proposal for the owner's approval.
+Open a session in `../patelsahil2k03`, apply the remaining ledger alignments above to `README.md`, review the diff, and push via `github.com-patelsahil` with Sahil's approval; also set bio, location, and pinned repositories on GitHub.
 
 **Owner:** Sahil (push, bio, pins)  
 **Done when:** The live profile shows the corrected README, a bio, a location and pins that match the portfolio's strongest work.
