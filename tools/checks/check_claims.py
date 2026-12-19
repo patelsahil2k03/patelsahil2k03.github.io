@@ -46,9 +46,26 @@ def ledger_tokens(text):
 def figures_in(files):
     found = {}
     for f in files:
-        if f.suffix != ".ts" or "src/data/" not in f.as_posix():
+        posix = f.as_posix()
+        in_data = f.suffix == ".ts" and "src/data/" in posix
+        in_ui = f.suffix == ".tsx" and ("src/components/" in posix or "src/app/" in posix)
+        if not (in_data or in_ui):
             continue
+        in_block_comment = False
         for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+            s = line.strip()
+            if in_block_comment:
+                if "*/" in s:
+                    in_block_comment = False
+                continue
+            if s.startswith("/*"):
+                if "*/" not in s:
+                    in_block_comment = True
+                continue
+            if s.startswith("//") or s.startswith("*"):
+                continue
+            if in_ui and ("rootMargin:" in line or "className=" in line):
+                continue
             for m in FIGURE.finditer(line):
                 found.setdefault(m.group(0).rstrip("."), []).append(f"{f.relative_to(ROOT)}:{n}")
     return found

@@ -1,0 +1,110 @@
+# STEP-BY-STEP PROMPT SEQUENCE: PATELSAHIL2K03.GITHUB.IO
+
+Paste the prompts in order into a new session (any agent: Claude Code, Cursor, Codex, Gemini). Prompt 5 is for after a
+conversation is compacted or resumed; Prompt 6 closes a session. Rules live in `AGENTS.md` and `nextprompt.md`, not here:
+this file only sets the reading order and working style. If this file and `AGENTS.md` disagree, `AGENTS.md` wins; fix this file.
+
+
+================================================================================
+PROMPT 1: MANDATORY READING SEQUENCE, WORKING STYLE & GOVERNANCE (LEAN BOOT)
+================================================================================
+
+Read these files in full, in this order. Do not search, edit or run anything else until this read is finished. Do not
+summarise them back to me.
+
+1. /home/lenovo/Sahil/agent-harness/GLOBAL_PREFERENCES.md
+   Owner's working style across every repo and agent.
+2. /home/lenovo/Sahil/sahil-personal-projects/portfolio-and-profile/patelsahil2k03.github.io/AGENTS.md
+   The one rule set (CLAUDE.md imports it; .cursor/rules points to it). Find your row in "Which agent are you?".
+3. /home/lenovo/Sahil/sahil-personal-projects/portfolio-and-profile/patelsahil2k03.github.io/nextprompt.md
+   Universal working brief (§0–§14): public-repo confidentiality, truth rules, gates, trap patterns.
+4. /home/lenovo/Sahil/sahil-personal-projects/portfolio-and-profile/patelsahil2k03.github.io/docs/PENDING_TASKS.md
+   The only task list. Read "Start here" and P0 first, then the index.
+5. /home/lenovo/Sahil/sahil-personal-projects/portfolio-and-profile/patelsahil2k03.github.io/docs/OWNER_INPUTS.md (what is decided, what is open, defaults; see docs/DECISIONS.md for architectural choices)
+6. /home/lenovo/Sahil/sahil-personal-projects/portfolio-and-profile/patelsahil2k03.github.io/docs/ROADMAP.md (milestones + recent history; for numbers, grep docs/PROJECT_STATUS.md by topic)
+7. /home/lenovo/Sahil/sahil-personal-projects/portfolio-and-profile/patelsahil2k03.github.io/ai_guidelines/UNIVERSAL_AI_RULES.md (read §1–§10; read UNIVERSAL_CLEANUP_REORGANIZATION_RULES.md in full ONLY when doing cleanup/reorg)
+8. The skill for your job under .cursor/skills/ (portfolio-content, portfolio-ui-review, portfolio-resume, or portfolio-release) plus docs/CLAIMS_LEDGER.md for any fact/claim work or PRODUCT.md + DESIGN.md for any UI work.
+
+Owner working style (non-negotiable across all agents):
+- Open the matching skill before writing (impeccable, design-taste-frontend, web-design-guidelines, vercel-react-best-practices,
+  emil-design-eng, portfolio-*). Look at rendered pages at 1440 px and 375 px in light and dark mode. Do not invent logos,
+  numbers, screenshots, or reviews. Never put client names, internal repo names, or credential paths in a tracked file.
+- Think independently, challenge weak spots, verify every file and number, keep sessions scoped to one milestone, and
+  sync ALL repo docs/guides/code before context/quota limits force a new session (zero conversation branching).
+
+Then run, read-only: git status -s && git log -n 5 --oneline && python3 scripts/doctor.py
+Reply with one line: your role, the surfaces you expect to touch, recent commits seen, and the health-check result.
+Do not start work until the task is given.
+
+
+================================================================================
+PROMPT 2: SYSTEM VERIFICATION (read the code you will touch, in full)
+================================================================================
+
+Do not work from summaries. For the surfaces your task touches, read in full, top to bottom, the relevant src/data/*.ts,
+src/components/**, finding docs in docs/findings/, and checks/tests that govern them.
+
+Before editing any file, read it in full. Before fixing a flow, read the whole flow: data, ledger, components, tests, and
+downstream surfaces (nextprompt.md §5). Before any research, read existing findings and docs/HISTORY.md first.
+Reply with one line when ready. Do not start until Prompt 3.
+
+
+================================================================================
+PROMPT 3: END-TO-END EXECUTION
+================================================================================
+
+Start from docs/PENDING_TASKS.md "Start here" / P0 and work end to end, without assumptions about any step.
+
+- Public-safety gate: use industry descriptors only; keep private evidence in docs/private/ (git-ignored).
+- Every figure needs a row in docs/CLAIMS_LEDGER.md first; only KEY_FIGURES in src/data/claims.ts are footnoted.
+- Every UI change is verified in a browser at desktop and 375 px phone widths, light and dark modes, console clean.
+- After build: run node tools/checks/content_inventory.mjs (0 lost strings) and python3 tools/checks/check_links.py before release.
+- Record every change across ALL affected files before finishing a milestone or hitting a quota/context limit:
+  finding doc in docs/findings/ + build_pending_index.py; one line in docs/ROADMAP.md History; verified numbers in
+  docs/PROJECT_STATUS.md; durable rules/facts in AGENTS.md; owner answers in docs/OWNER_INPUTS.md / docs/DECISIONS.md;
+  plus DESIGN.md, PRODUCT.md, CASE_STUDIES.md, DEPLOYMENT.md, and code comments where touched.
+
+Always follow AGENTS.md, nextprompt.md, and ai_guidelines/UNIVERSAL_AI_RULES.md throughout.
+
+
+================================================================================
+PROMPT 4: CONTINUOUS WORK
+================================================================================
+
+Good, continue. Yes for all recommended actions and next steps you have shown with their cost or dry run. These always
+need a fresh yes from me: git commit, git push (especially main which deploys live), deletions (gio trash), dependency or
+config/hook changes, starting a local server, or external account writes.
+
+Work in parallel where safe; never sit idle waiting on one background run when other safe work exists. Keep me in the
+loop after each phase with a short plain-words summary.
+
+
+================================================================================
+PROMPT 5: AFTER A COMPACTION OR RESUME
+================================================================================
+
+The conversation was compacted or resumed. Before doing anything else:
+1. Re-read AGENTS.md, nextprompt.md, and docs/PENDING_TASKS.md in full (memory of them is not enough).
+2. Run python3 scripts/doctor.py and check no background server/job for this repo is still running.
+3. Re-read in full any file you are about to edit, even if you edited it before the compaction.
+4. Say in one line what you were doing, what is finished, and what is next; then continue from PENDING_TASKS, not memory.
+A break the owner asked for is not ended by "continue": wait for an explicit go before external writes or deploys.
+
+
+================================================================================
+PROMPT 6: CLOSE-OUT & QUOTA CHECKPOINT (end of session, or when 5h >= 80% / 7d >= 85% / ctx >= 55%)
+================================================================================
+
+Close out / checkpoint this session so any brand-new agent on any account can pick up from Prompt 1 with zero branching:
+1. Check git diff and recent commits from this session; verify every changed claim, route, UI rule, and number.
+2. Update ALL stale docs, guides, contracts, findings, and code/test comments touched by this session's work (run
+   python3 tools/checks/build_pending_index.py and python3 tools/agent-guard/build_card.py if card blocks changed).
+3. docs/PENDING_TASKS.md: update findings in place and rebuild the index; do not leave checked [x] items or stale state.
+4. One line per finished result in docs/ROADMAP.md History; verified numbers in a dated section of docs/PROJECT_STATUS.md;
+   new owner answers in docs/OWNER_INPUTS.md / docs/DECISIONS.md.
+5. Lessons: for each thing learned, decide "only this repo, or every repo?". Repo lessons -> AGENTS.md (rules / facts)
+   and project memory if used. Universal lessons -> /home/lenovo/Sahil/agent-harness/LESSONS.md. Nothing written twice.
+6. Run python3 scripts/doctor.py, npx tsc --noEmit, npm run lint, and (after build) node tools/checks/content_inventory.mjs.
+   Review git status and git diff; stage specific files by name (never blind git add) and commit per UNIVERSAL_GIT_RULES.md
+   (no trailers, no AI tool mentions; use git commit-tree in Cursor) only if asked; never push without a fresh yes.
+7. Report in this shape: ✅ COMPLETED · 📊 STATS · ⚠️ ISSUES · ➡️ NEXT, stating what was verified and what was not.

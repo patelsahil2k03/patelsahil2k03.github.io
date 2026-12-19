@@ -1,17 +1,11 @@
 # 🤖 UNIVERSAL AI CODING RULES
 
 > **Purpose**: General principles for AI-assisted development that apply to ANY project  
-> **Version**: 1.5  
-> **Last Updated**: 2026-08-27 — added §8 live-path / one-call-first discipline, §9 release-note
-> claim gates, new §10 multi-service live validation + IDE sandbox networking (drawn from a
-> real meal-logging session: direct Gemini probes and in-process service calls were mistaken
-> for product proof; sandboxed `grpc_server` listened inside the sandbox and `:50056` was
-> refused on the host)  
-> **Last Updated (previous)**: 2026-08-05 — added a background-process approval bullet (§1), task-list
-> discipline (§3), and a new §9 "Verify Derived Facts Before Publishing Them" (numeric/status
-> claims must be checked against the live system and cross-checked for internal consistency
-> before being written into a deliverable) — all three drawn from real corrections in an
-> extended session, not hypothetical  
+> **Version**: 1.6  
+> **Last Updated**: 2026-11-02 — safe deletion is **system trash only** (`gio trash` / macOS `trash`);
+> never create or use a project `.trash/` folder as a fallback  
+> **Last Updated (previous)**: 2026-08-27 — §8 live-path / one-call-first, §9 release-note claim
+> gates, §10 multi-service live validation + IDE sandbox networking  
 > **Reusable**: YES - Copy this to any project
 
 ---
@@ -155,35 +149,32 @@ drift here is exactly what makes a long session's todo list stop being trustwort
 
 ### 4. **SAFE DELETION POLICY**
 
-**RULE**: NEVER use `rm -rf` or permanent deletion.
+**RULE**: NEVER use `rm -rf` or permanent deletion. NEVER create or use a project `.trash/`
+folder — that is not the trash; it leaves clutter in the repo tree.
 
 **Required Approach:**
-1. Always move files/folders to system trash first
-2. Log what was deleted and when
-3. Keep in trash for at least 7 days
+1. Always send files/folders to the **system trash** (`gio trash` on Linux, `trash` on macOS)
+2. Log what was deleted and when (chat summary)
+3. Keep in system trash for at least 7 days
 4. Only permanent delete if user explicitly requests
 
 **Commands:**
 ```bash
-# Linux - Use gio trash (GNOME/GTK systems)
+# Linux (required) — system trash only
 gio trash file.txt
 gio trash folder/
 
-# macOS - Use trash command
+# macOS
 trash file.txt
 trash -rf folder/
 
-# Fallback - Move to project .trash or .archive folder
-mkdir -p .trash
-mv file.txt .trash/
-mv folder/ .trash/
+# If an agent sandbox blocks gio trash (permission / trash-info errors):
+# re-run the same `gio trash` outside the sandbox (full permissions). Do NOT mkdir .trash.
 
-# Or organize into archive
-mkdir -p archive/$(date +%Y-%m-%d)
-mv old_files/ archive/$(date +%Y-%m-%d)/
-
-# Never do this without explicit permission:
-# rm -rf file.txt  ❌ FORBIDDEN
+# archive/ is read-only history for applied SQL / retired refs — not a trash bin.
+# Never do this:
+# mkdir -p .trash && mv file .trash/   ❌ FORBIDDEN
+# rm -rf file.txt                      ❌ FORBIDDEN
 ```
 
 **Deletion audit:** Prefer **chat summary** (what was trashed and why). Do **not** maintain a repo-level `deletion.log` unless the team explicitly asks for one.
@@ -313,7 +304,7 @@ curl -s http://api.example.com/health && echo "OK" || echo "FAIL"
 1. Inventory files (not just folder names): sizes, git tracking, stale links, overlap with other docs.
 2. Map each markdown file to **keep / merge into canonical / trash** — default to merge or trash if redundant.
 3. Present options with pros/cons (trash vs keep vs move outside repo).
-4. After approval: use `gio trash` (or `.trash/`), **shrink** doc count, update README indexes, fix cross-links.
+4. After approval: use `gio trash` (system trash only — never a project `.trash/`), **shrink** doc count, update README indexes, fix cross-links.
 
 **`docs/` folder:**
 - Index in `docs/README.md` (short table of what exists and why).
@@ -917,9 +908,10 @@ URGENCY: [Low/Medium/High/Critical]
 ### Commands Checklist
 
 ```bash
-# Always use safe deletion
-trash file.txt                    # ✅
-mv file.txt .trash/              # ✅
+# Always use safe deletion (system trash)
+gio trash file.txt                # ✅ Linux
+trash file.txt                    # ✅ macOS
+mkdir -p .trash && mv file .trash/  # ❌ never a project .trash/
 rm file.txt                       # ❌
 
 # Always report progress
@@ -974,6 +966,6 @@ echo "✅ COMPLETED: Task done"   # ✅
 
 Copy this file to every project and customize as needed.
 
-**Version**: 1.5 | **Updated**: 2026-08-27 | **Status**: Active
+**Version**: 1.6 | **Updated**: 2026-11-02 | **Status**: Active
 
 </div>
