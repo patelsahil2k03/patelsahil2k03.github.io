@@ -1,9 +1,11 @@
 {
+ "100+": "2026-12-20 cleanup: removed unused stats.leetcodeProblems export from src/data/index.ts; '100+ Days Streak' still renders from src/data/achievements.ts.",
  "2+ Years": "2026-11-23 redesign (U-06): hero stat card removed; tenure is shown by the dated experience record (internship from January 2024). Value kept in src/data/index.ts.",
  "2020 - 2024": "2026-11-24: hyphen replaced by an en dash ('2020 – 2024'), the site's date style.",
  "50+ AWS Lambda scrapers": "2026-11-23 polish: system-figure steps carry no figures (an uncited number in a diagram); the value still renders as a footnoted metric of the same case study.",
  "85+ marketplaces, English and Arabic": "2026-11-23 polish: system-figure steps carry no figures (an uncited number in a diagram); the value still renders as a footnoted metric of the same case study.",
  "93%+": "2026-11-23 redesign (U-06): ambiguous 'AI Accuracy' stat card removed; the underlying 93.17% forecasting figure still renders with its footnote.",
+ "AWS": "2026-12-20 cleanup: removed unused topSkills export from src/data/skills.ts; 'AWS Lambda', 'AWS S3', and 'AWS Sagemaker' still render in skillCategories.",
  "All Projects": "2026-11-23 redesign: project filter buttons removed; every project is listed.",
  "From the owner’s own records; not independently measured": "2026-11-23 polish: owner-material label reworded to 'Reported from the owner's project records; no independent measurement yet' (same meaning, less deflating).",
  "Fruit Model Validation Accuracy": "2026-11-23 polish: lip-reading/fruit metric labels clarified ('Fruit model validation accuracy', 'Lip-reading training/validation accuracy'); values unchanged.",

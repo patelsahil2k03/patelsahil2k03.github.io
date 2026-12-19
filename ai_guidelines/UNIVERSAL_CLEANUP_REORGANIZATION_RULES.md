@@ -1,8 +1,9 @@
 # 🧹 UNIVERSAL CLEANUP & REORGANIZATION RULES
 
 > **Purpose**: Standard practices for auditing, cleaning up, reorganizing, renaming, and moving files/folders in ANY project — derived from a real multi-folder reorg session (backup/, docs/, data/, reports/, category-taxonomy/, mongodb-bootstrap/, archive/) where structural-only passes repeatedly missed real problems until content was actually inspected.
-> **Version**: 1.3
-> **Last Updated**: 2026-10-23 — added §2.7 (an index is not a cleanup: a README or table-of-contents
+> **Version**: 1.4
+> **Last Updated**: 2026-11-04 — clarified §2.6–§2.8: unique standalone human-facing docs belong in the repository (`docs/`), never only in IDE/agent artifact folders, and are not subject to the "code consumer" test (which applies to code, scripts, tests and fixtures); doc cleanup targets 4–5 docs repeating the same content and logic, not cramming distinct topics into one file
+> **Last Updated (previous)**: 2026-10-23 — added §2.7 (an index is not a cleanup: a README or table-of-contents
 > mention is never a reason to keep a file, and adding an index row is never the fix for a cleanup finding),
 > §2.8 (the redundancy test for code, tests, scripts and fixtures), a Phase 5 "kept because" rule and three anti-patterns
 > **Last Updated (previous)**: 2026-08-05 — added §2.6 (a "clean up the docs" request means both an
@@ -121,22 +122,25 @@ now serve the same purpose and should be one.
    This requires reading each candidate document's *stated* purpose (its own intro/header)
    and comparing it against what it *actually* contains, then comparing that against every
    other document with a plausibly-overlapping stated purpose.
+3. **Unique standalone human-facing docs are ALWAYS allowed and belong in the repository (`docs/`):**
+   - Never hide human-requested documentation only inside an IDE/agent artifact directory (e.g. `.gemini/` or scratchpad) — always write it to the repository (`docs/`).
+   - Do NOT misapply "single source of truth" by cramming two distinct topics (e.g. canonical one-liner rules vs. a Before-vs-After session improvements guide) into one file or refusing to create a dedicated doc. Cleanup targets **4–5 docs talking about the same content and same logic**, not unique standalone docs with distinct purposes.
 
 If a request only asks for the first and you find candidates for the second along the
 way, say so and ask before broadening scope — but don't silently assume the first pass
 alone satisfies a "clean up the docs" request that implied both.
 
-### 2.7 — An index is not a cleanup
+### 2.7 — An index is not a cleanup (for code, scripts, tests and duplicate docs)
 
-Cleanup makes less exist: fewer files, one place per fact, one implementation per rule. Indexing
+Cleanup makes less exist: fewer duplicate files, one place per fact, one implementation per rule. Indexing
 writes down what exists (README rows, tables of contents, "listed in X", a guard that demands a
 listing). They are different jobs, and the second one is never evidence for, or a substitute for,
 the first.
 
-1. **A mention in a README, doc table, skill or prompt is not a consumer.** Split every Phase 2
-   grep into *code consumers* (an import, a call, a CI step, a cron entry, a test of live code) and
-   *doc-only mentions*. A file with only doc-only mentions is a removal candidate, however many
-   docs list it. "It is listed in the README" is never a reason to keep a file.
+1. **For code, scripts, tests and data fixtures, a mention in a README, doc table, skill or prompt is not a consumer.** Split every Phase 2
+   grep of code/scripts/data into *code consumers* (an import, a call, a CI step, a cron entry, a test of live code) and
+   *doc-only mentions*. A script, module or data file with only doc-only mentions is a removal candidate, however many
+   docs list it. "It is listed in the README" is never a reason to keep a dead script or duplicate doc. *(Note: Human-facing documentation files in `docs/` are consumed by engineers and agents reading the repo — evaluate docs by whether their content is unique and accurate per §2.6, not whether a `.py` file imports them.)*
 2. **Never answer a cleanup finding with an index row.** "The README lists 41 of 79 files" means
    first asking which of the 79 should exist at all. Only the ones that stay are described, and
    only once.
@@ -282,6 +286,7 @@ Before declaring a reorganization complete:
 - **Answering a cleanup finding by adding an index row** instead of asking whether the file should exist. Indexing is not cleanup.
 - **Copying a file's docstring or header into a README table.** It creates a second copy that drifts; link, don't copy.
 - **Calling files separate because their names or platforms differ**, without opening both and comparing what they do (§2.8).
+- **Misapplying "single source of truth" to block unique standalone docs or cram unrelated topics into one doc, or writing requested documentation only to an external IDE/agent artifact folder instead of `docs/` in the repository.** Unique docs with distinct purposes belong in the repository; cleanup is for merging/removing 4–5 docs that repeat the same content and same logic.
 
 ---
 
@@ -304,6 +309,6 @@ Structural cleanliness (no duplicate filenames, no dead links) is necessary but 
 
 Copy this file to every project and customize as needed.
 
-**Version**: 1.3 | **Updated**: 2026-10-23 | **Status**: Active
+**Version**: 1.4 | **Updated**: 2026-11-04 | **Status**: Active
 
 </div>

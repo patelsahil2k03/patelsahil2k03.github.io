@@ -1,0 +1,17 @@
+---
+description: patelsahil2k03.github.io rules (public repo, claims ledger, approval gates, no trailers). Read AGENTS.md before any action.
+alwaysApply: true
+---
+
+# patelsahil2k03.github.io: always
+
+1. Read `AGENTS.md` and `nextprompt.md` in full first (the one rule set and brief; this file only points to them). Session
+   prompts: `docs/AGENT_PROMPTS.txt`.
+2. Open work: `docs/PENDING_TASKS.md` only. Health check: `python3 scripts/doctor.py`.
+3. **Public repository:** never write a client name, internal project/repo name, credential path, or private metric into any
+   tracked file. Private notes belong in `docs/private/`.
+4. **Hard stops (never without the owner's fresh yes):** `git commit`, `git push` (`main` deploys live), deletions (`gio trash`
+   only, never `rm -rf`), dependency or config/hook edits, starting any local server, or external account writes.
+5. Every published figure needs a row in `docs/CLAIMS_LEDGER.md`; only `KEY_FIGURES` (`src/data/claims.ts`) carry footnotes.
+6. Commits: Conventional Commits, staged by name, **no `Co-Authored-By` trailer and no AI mention** (use `git commit-tree`
+   + `git update-ref` in Cursor per `ai_guidelines/UNIVERSAL_GIT_RULES.md` §14). Push via `github.com-patelsahil`.

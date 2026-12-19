@@ -15,7 +15,7 @@ export function Hero() {
           id="home-title"
           className="ev-poster ev-rise text-[clamp(3.4rem,15vw,4.75rem)] sm:text-[clamp(3.1rem,9.4vw,10.25rem)]"
         >
-          Systems that make it
+          Systems that make it{' '}
           <br />
           to production.
         </h1>

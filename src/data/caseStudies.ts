@@ -33,6 +33,9 @@ export interface CaseStudy {
   articleSections?: CaseStudyArticleSection[];
   /** Optional hero/screenshot — add manually when assets are ready */
   image?: string;
+  imageCaption?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   github?: string;
   paper?: string;
   /** Optional Mermaid diagram definition, rendered on the article page when set */
@@ -89,6 +92,16 @@ export const caseStudies: CaseStudy[] = [
       caption: 'Scrapers run as independent serverless functions; the open/close pipeline adds OpenAI analysis and Slack alerts on failure.',
       steps: ['Market data sources', 'AWS Lambda scraper fleet', 'Normalized market data', 'Open/close analysis with OpenAI', 'Platform users'],
     },
+    architectureCaption:
+      'Independent AWS Lambda handlers isolate per-source retries and schemas; a scheduled open/close pipeline produces market analysis and Slack alerts.',
+    architectureDiagram: `flowchart LR
+    SRC["Market movers, indices,<br/>options and IPO sources"] --> LAM["AWS Lambda scraper fleet<br/>isolated per source"]
+    LAM --> DDB[("DynamoDB<br/>normalized market data")]
+    LAM -. SLA / error .-> SLACK["Slack failure alerts"]
+    DDB --> PIPE["Market open/close<br/>analysis pipeline"]
+    TV["TradingView session"] --> PIPE
+    PIPE --> LLM["OpenAI analysis"]
+    LLM --> APP["FinTech platform<br/>and mobile app"]`,
   },
   {
     id: 'foodtech-meal-chatbot',
@@ -121,6 +134,14 @@ export const caseStudies: CaseStudy[] = [
       caption: 'Nutrition scanning grounds each result in the USDA database before the model refines it in two stages.',
       steps: ['Meal photo or text', 'USDA nutritional database', 'Gemini with tiered prompting and caching', 'Two-stage analysis', 'Result for the AI Coach and app'],
     },
+    architectureCaption:
+      'Three customer-facing services share FastAPI endpoints and persistent state across PostgreSQL and Supabase.',
+    architectureDiagram: `flowchart TB
+    MEAL["Meal photo or text"] --> SCAN["Nutrition scanning service<br/>FastAPI + Gemini"]
+    USDA[("USDA nutritional<br/>database")] --> SCAN
+    SCAN --> COACH["AI Coach<br/>benchmarked on Gemini"]
+    CHAT["LangChain + OpenAI<br/>subscription chatbot"] --> PG[("PostgreSQL")]
+    WA["WhatsApp ordering bot<br/>FastAPI + Twilio"] --> SUPA[("Supabase cart and<br/>payment hand-off")]`,
   },
   {
     id: 'healthtech-ops-platform',
@@ -152,6 +173,16 @@ export const caseStudies: CaseStudy[] = [
     publishedAt: '2024-12-01',
     featured: true,
     readTime: '4 min',
+    architectureCaption:
+      'Curated program guidance feeds both the LangChain RAG assistant and the queued batch content-automation pipeline.',
+    architectureDiagram: `flowchart LR
+    WEB["Program pages and<br/>news articles"] --> SCRAPE["Scheduled scraping"]
+    SCRAPE --> LLM["LLM post-processing"]
+    LLM --> S3[("AWS S3 image storage")]
+    LLM --> BATCH["Queued batch publisher"]
+    BATCH --> BLOG["Platform blog posts"]
+    CUR["Curated program<br/>sources"] --> RAG["LangChain RAG assistant<br/>and MongoDB store"]
+    RAG --> WORKERS["Public-health<br/>platform workers"]`,
   },
   {
     id: 'sales-forecasting-cnn-lstm',
@@ -268,6 +299,15 @@ export const caseStudies: CaseStudy[] = [
       caption: 'The meal-logging service routes every request through a chain of models with automatic fallback, key rotation and image-hash caching.',
       steps: ['Meal text and up to five photos', 'Python gRPC meal-logging service', 'Gemini model chain with fallback', 'Nutrition analysis and notes', 'Coach, admin and monitoring dashboards'],
     },
+    architectureCaption:
+      'A Python gRPC service sits behind shared NestJS contracts and serves nutrition results alongside monitoring and React dashboards.',
+    architectureDiagram: `flowchart TB
+    APP["Mobile app and<br/>NestJS services"] -- "gRPC contracts" --> GRPC["Python gRPC<br/>meal-logging service"]
+    GRPC --> CACHE["Image-hash cache<br/>and key rotation"]
+    CACHE --> CHAIN["Gemini model chain<br/>with automatic fallback"]
+    CHAIN --> STORE[("MongoDB and<br/>AWS S3")]
+    GRPC --> OBS["CloudWatch, Slack digests<br/>and monthly scan reports"]
+    STORE --> DASH["Coach, admin and<br/>monitoring dashboards"]`,
   },
   {
     id: 'adobe-uxp-catalog-plugin',
@@ -330,6 +370,14 @@ export const caseStudies: CaseStudy[] = [
     publishedAt: '2025-10-11',
     featured: true,
     readTime: '4 min',
+    architectureCaption:
+      'Dockerized monorepo connecting dbt-transformed project history in PostgreSQL to ML risk models, FastAPI, and Next.js dashboards.',
+    architectureDiagram: `flowchart LR
+    RAW["Project portfolio<br/>metrics"] --> PG[("PostgreSQL")]
+    PG --> DBT["dbt transformations"]
+    DBT --> ML["Risk, anomaly and<br/>cost-overrun models"]
+    ML --> API["FastAPI backend"]
+    API --> UI["Next.js risk<br/>dashboards"]`,
   },
   {
     id: 'edtech-question-paper-nlp',
@@ -362,6 +410,15 @@ export const caseStudies: CaseStudy[] = [
     featured: true,
     readTime: '5 min',
     paper: 'https://doi.org/10.1007/978-981-97-6681-9_11',
+    architectureCaption:
+      'Question items are tokenized and classified across cognitive level, difficulty spread, and redundancy criteria.',
+    architectureDiagram: `flowchart LR
+    PAPER["Pre-exam question<br/>paper items"] --> DATA["Labeled dataset<br/>preprocessing"]
+    DATA --> MODELS["BERT, LSTM and<br/>Bi-LSTM classifiers"]
+    MODELS --> BLOOM["Bloom's taxonomy<br/>cognitive level"]
+    MODELS --> DIFF["Difficulty spread<br/>and redundancy"]
+    BLOOM --> SCORE["Paper quality<br/>assessment"]
+    DIFF --> SCORE`,
   },
   {
     id: 'bird-detection-aerial',
@@ -393,6 +450,10 @@ export const caseStudies: CaseStudy[] = [
     publishedAt: '2025',
     featured: false,
     readTime: '4 min',
+    image: '/images/projects/bird-detection-samples.webp',
+    imageCaption: 'Labeled aerial training samples from the YOLOv8 small-bird detection dataset.',
+    imageWidth: 1200,
+    imageHeight: 741,
     paper: 'https://doi.org/10.1063/5.0254155',
   },
 ];

@@ -271,3 +271,8 @@ li[id^='note-']:target { background: rgb(var(--ev-accent) / 0.08); outline: 1px 
   .ev-rise-2 { animation-delay: 140ms; }
   .ev-rise-3 { animation-delay: 320ms; }
 }
+
+@media print {
+  [data-build='pending'] .ev-step,
+  [data-build='pending'] .ev-spine { opacity: 1 !important; }
+}

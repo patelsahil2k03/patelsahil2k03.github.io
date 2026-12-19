@@ -2,7 +2,7 @@
 
 | Priority | Status | Area | Owner | Opened | Updated |
 |---|---|---|---|---|---|
-| P1 | Done (released 2026-11-24); finish review not run | ui | Sahil (choose); UI agent (build) | 2026-11-23 | 2026-11-23 |
+| P1 | Done 2026-11-24 (released 2026-11-24; critique 25/36 + live checks) | ui | Sahil (choose); UI agent (build) | 2026-11-23 | 2026-12-20 |
 
 ## Finding
 

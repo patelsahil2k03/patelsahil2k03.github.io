@@ -8,6 +8,9 @@ export interface Project {
   demo?: string;
   paper?: string;
   image?: string;
+  imageCaption?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   category: 'ml' | 'web' | 'mobile' | 'research';
   featured: boolean;
   metrics?: {
@@ -24,6 +27,10 @@ export const projects: Project[] = [
     longDescription: 'This project combines computer vision and deep learning to create two applications. The lip-reading model uses CNN architecture trained on the MIRACL-VC1 dataset, while the fruit detection app (MobileNetV2 transfer learning, TensorFlow Lite) helps users identify and classify fruits and vegetables on-device through a mobile interface.',
     technologies: ['Python', 'CNN', 'Flutter', 'TensorFlow Lite', 'MobileNetV2', 'Deep Learning', 'Computer Vision', 'Mobile Development'],
     github: 'https://github.com/patelsahil2k03/Fruit-Detection-App',
+    image: '/images/projects/fruit-detection-app.webp',
+    imageCaption: 'Flutter on-device classification UI (36 fruit and vegetable classes, MobileNetV2 TFLite).',
+    imageWidth: 640,
+    imageHeight: 596,
     category: 'ml',
     featured: true,
     metrics: [
@@ -82,6 +89,10 @@ export const projects: Project[] = [
     longDescription: 'Research project addressing the challenging problem of detecting small objects in aerial imagery, specifically focusing on small bird detection. Benchmarked multiple YOLOv8 variants (yolov8n, yolov8m, yolov8x) to identify the optimal model for real-world applications in avian ecology and drone surveillance.',
     technologies: ['Python', 'YOLOv8', 'Computer Vision', 'Deep Learning', 'Object Detection', 'Research', 'Aerial Imagery'],
     paper: 'https://doi.org/10.1063/5.0254155',
+    image: '/images/projects/bird-detection-samples.webp',
+    imageCaption: 'Labeled aerial samples from the YOLOv8 small-bird detection dataset.',
+    imageWidth: 1200,
+    imageHeight: 741,
     category: 'research',
     featured: true,
     metrics: [
@@ -105,8 +116,6 @@ export const projects: Project[] = [
     ],
   },
 ];
-
-export const featuredProjects = projects.filter(p => p.featured);
 
 export const projectCategories = [
   { id: 'all', label: 'All Projects' },

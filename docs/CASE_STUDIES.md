@@ -32,7 +32,7 @@ Types: `production`, `build`, `poc` (shown as "Proof of concept"), `research`; e
 |---|---|
 | WhatsApp/Twilio ordering bot | Part of the FoodTech study today; its own study only if scope and figures arrive |
 | MCP agentic RAG | A `deep-dive` from the monorepo demo |
-| Screenshots | `image` field per study; assets are owner input B1 |
+| Screenshots | `image` field per study; `bird-detection-aerial` wired from public repo; production screenshots await owner input B1 |
 
 ## Analytics
 

@@ -2,7 +2,7 @@
 
 | Priority | Status | Area | Owner | Opened | Updated |
 |---|---|---|---|---|---|
-| P0 | Done (released 2026-11-24) | content | Content agent; Sahil (24-hour promise, football wording) | 2026-10-26 | 2026-11-23 |
+| P0 | Done (released 2026-11-24; component scan added 2026-12-20) | content | Content agent; Sahil (24-hour promise, football wording) | 2026-10-26 | 2026-12-20 |
 
 ## Finding
 
@@ -20,9 +20,11 @@ Recorded only.
 
 **2026-11-23 (redesign):** the components named under Evidence were removed with the redesign (U-15). The new components in `src/components/home/` hold no facts: every figure, date and claim comes from `src/data/`, which `check_claims.py` scans.
 
+**2026-12-20:** Extended `tools/checks/check_claims.py` `figures_in()` to also scan `src/components/**/*.tsx` and `src/app/**/*.tsx` (ignoring comments, `rootMargin`, and `className=`) with a unit test in `tests/test_portfolio_checks.py`.
+
 ## Next action
 
-Extend `check_claims.py` to scan `src/components/` for figures and years, or move the remaining hard-coded copy into `src/data/` during the redesign (U-15).
+Done. Keep `check_claims.py` in CI and `scripts/doctor.py`.
 
 **Owner:** Content agent; Sahil (24-hour promise, football wording)  
 **Done when:** No factual statement in a component disagrees with the data or the ledger; the claims check scans components too.

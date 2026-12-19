@@ -5,13 +5,12 @@ import { personalInfo } from './personal';
 export { personalInfo };
 export { experiences, education } from './experience';
 export type { Experience } from './experience';
-export { skillCategories, topSkills } from './skills';
+export { skillCategories } from './skills';
 export type { SkillCategory, Skill } from './skills';
-export { projects, featuredProjects, projectCategories } from './projects';
+export { projects, projectCategories } from './projects';
 export type { Project } from './projects';
 export {
   caseStudies,
-  featuredCaseStudies,
   homepageFeaturedCaseStudies,
   caseStudyFilters,
   caseStudyTypeLabels,
@@ -20,25 +19,8 @@ export type { CaseStudy, CaseStudyType, CaseStudyArticleSection } from './caseSt
 export { 
   achievements, 
   achievementsByCategory, 
-  highlightedAchievements 
 } from './achievements';
 export type { Achievement } from './achievements';
-
-// Statistics for hero/about section
-export const stats = {
-  experience: '2+ Years',
-  projects: '6+',
-  publications: '2',
-  cgpa: '9.35',
-  certifications: '5+',
-  hackathons: '5',
-  leetcodeProblems: '100+',
-  // Impact metrics
-  usersServed: '2M+',
-  accuracy: '93%+',
-  technologiesUsed: '50+',
-  customersSupported: '125K+',
-};
 
 // Contact information
 export const contact = {

@@ -99,19 +99,3 @@ export const skillCategories: SkillCategory[] = [
     ]
   },
 ];
-
-// For a simpler skills display
-export const topSkills = [
-  'Python',
-  'JavaScript/TypeScript',
-  'React/Next.js',
-  'Machine Learning',
-  'Deep Learning',
-  'LangChain',
-  'AWS',
-  'Docker',
-  'MongoDB',
-  'TensorFlow',
-  'Node.js',
-  'SQL',
-];
