@@ -2,7 +2,7 @@
 
 | Priority | Status | Area | Owner | Opened | Updated |
 |---|---|---|---|---|---|
-| P2 | Open: needs the owner's yes (repository setting and workflow versions) | ci | Sahil (setting); agent (workflows) | 2026-11-24 | 2026-11-24 |
+| P2 | Workflows bumped to Node 24 actions on `dev` (2026-12-20); `build_type: legacy` on GitHub Pages waits for `main` release | ci | Sahil (setting); agent (workflows) | 2026-11-24 | 2026-12-20 |
 
 ## Finding
 
@@ -17,10 +17,13 @@ deprecated Node 20 runtime.
 `gh api repos/<owner>/<repo>/pages` returns `build_type: legacy, source: main /`; both workflows ran on every `main` push since
 2026-08-22. CI log of run 45258237547 carries the Node 20 deprecation notice.
 
+## Done so far
+
+**2026-12-20:** Verified live `action.yml` `using: node24` (or `composite`) for the latest releases and bumped `.github/workflows/ci.yml` and `.github/workflows/portfolio.yml` on `dev` to `actions/checkout@v7`, `actions/setup-node@v7`, `actions/setup-python@v7`, `actions/cache@v6`, `actions/configure-pages@v6`, `actions/upload-pages-artifact@v5`, and `actions/deploy-pages@v5`. Confirmed `gh api repos/patelsahil2k03/patelsahil2k03.github.io/pages` still returns `build_type: legacy`.
+
 ## Next action
 
-Owner: switch Settings → Pages → Source to "GitHub Actions" (or approve `gh api -X PUT .../pages -f build_type=workflow`). Agent:
-bump the three actions to their Node 24 majors and confirm CI and a deploy pass.
+After merging `dev` to `main` and running the deploy workflow, switch Pages `build_type` to `workflow` (`gh api -X PUT .../pages -f build_type=workflow`) so the branch build never races Actions.
 
 ## Done when
 
