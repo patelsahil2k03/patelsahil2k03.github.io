@@ -21,8 +21,8 @@ A portfolio a hiring manager understands in a minute and trusts on a deeper read
 | 3 | Visual direction chosen | Owner picks an option; `PRODUCT.md` and the direction contract written | Sahil, then UI agent | Done 2026-11-23: option C (Evidence) |
 | 4 | Redesign built and measured | U-15 done: new hero, order, sections, visuals (U-14), before/after recorded, detector clean | UI agent | Done and released 2026-11-24 (`7c0dce9`): U-14, U-15, U-16, U-17 closed; detector 0 hits; final critique 25/36 with both remaining P1 decisions applied |
 | 5 | Accessibility and performance gate | U-07 and U-08 closed with a Lighthouse before/after | UI agent | Done 2026-11-24: live mobile 53 to 85, accessibility 100 |
-| 6 | Release | Commits approved, `dev` → `main` with a yes, live checks recorded | Release agent | Done 2026-11-24: 7 commits, CI green, merged as `7c0dce9`, deployed and verified live |
-| 7 | Hosting and CI hygiene | Only the Next.js workflow deploys; actions on a current runtime | Sahil (setting), agent (workflows) | Open: H-04 |
+| 6 | Release | Commits approved, `dev` → `main` with a yes, live checks recorded | Release agent | Done 2026-12-20: M3 merged as `1718743`, Next.js deploy won, live checks passed |
+| 7 | Hosting and CI hygiene | Only the Next.js workflow deploys; actions on a current runtime | Sahil (setting), agent (workflows) | Done 2026-12-20: Node 24 actions live; Pages `build_type: workflow` |
 | 8 | Evidence upgraded | Owner-material figures that make the case move to `verified` (A1-A4), screenshots for the flagship studies (B1) | Sahil, then content agent | Open: B3 award photos wired 2026-12-20; B1 production screenshots still need owner inputs |
 | 9 | Framework upgrade | Next.js and audited dependencies current on their own branch, all gates green | UI agent | Open: F-11 (research done; `npm audit` lists 7 advisories in the current stack) |
 
@@ -72,7 +72,7 @@ Bump the GitHub Actions to their Node 24 versions once the owner approves (H-04)
 | [F-24](findings/F-24-skills-section-gaps.md) | Skills section omitted tools used daily | P2 | Done; self-ratings flagged | Sahil | 2026-10-26 |
 | [H-01](findings/H-01-agent-harness.md) | Working brief, agent card, hooks and project skills | P2 | Done (released 2026-11-24) | Sahil | 2026-10-26 |
 | [H-03](findings/H-03-docs-consolidation-2026-11.md) | Docs reduced to one home per fact | P2 | Done (released 2026-11-24) | Release agent (commit) | 2026-11-23 |
-| [H-04](findings/H-04-pages-source-and-actions-runtime.md) | Pages deploys from the branch and from Actions; the actions run on a deprecated Node | P2 | Workflows bumped to Node 24 actions on `dev` (2026-12-20); `build_type: legacy` on GitHub Pages waits for `main` release | Sahil (setting); agent (workflows) | 2026-12-20 |
+| [H-04](findings/H-04-pages-source-and-actions-runtime.md) | Pages deploys from the branch and from Actions; the actions run on a deprecated Node | P2 | Done 2026-12-20: Node 24 actions released on `main`; Pages `build_type` switched to `workflow` | Sahil (setting); agent (workflows) | 2026-12-20 |
 | [U-02](findings/U-02-avatar-companion-hide.md) | 3D avatar companion: hide for now behind a flag | P2 | Hidden and no longer bundled (2026-11-23) | UI agent; Sahil (confirm hide) | 2026-11-23 |
 | [U-04](findings/U-04-section-template-repetition.md) | Every section uses the same header template and label badge | P2 | Done (released 2026-11-24) | UI agent | 2026-11-23 |
 | [U-05](findings/U-05-skills-section-redesign.md) | Skills section: self-rating bars, emoji icons, hover-only detail | P2 | Done (released 2026-11-24) | UI agent; Sahil (ratings decision) | 2026-11-23 |

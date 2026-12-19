@@ -18,7 +18,7 @@ type NavItem = { name: string; sectionId?: string; href?: string };
 const SPY_IDS = ['case-studies', 'experience', 'publications', 'projects', 'about'];
 
 const navItems: NavItem[] = [
-  { name: 'Work', sectionId: 'case-studies' },
+  { name: 'Case studies', sectionId: 'case-studies' },
   { name: 'Experience', sectionId: 'experience' },
   { name: 'Research', sectionId: 'publications' },
   { name: 'Projects', sectionId: 'projects' },
@@ -63,8 +63,13 @@ export function Navigation() {
   }, [menuOpen]);
 
   const inView = useActiveSection(SPY_IDS, onHome);
-  const hrefFor = (item: NavItem) => item.href ?? (onHome ? `#${item.sectionId}` : `/#${item.sectionId}`);
-  // On the homepage the item for the section in view is marked; elsewhere "Work" covers /case-studies/.
+  const hrefFor = (item: NavItem) => {
+    if (item.href) return item.href;
+    if (onHome) return `#${item.sectionId}`;
+    if (item.sectionId === 'case-studies') return '/case-studies/';
+    return `/#${item.sectionId}`;
+  };
+  // On the homepage the item for the section in view is marked; elsewhere "Case studies" covers /case-studies/.
   const isActive = (item: NavItem) =>
     onHome ? item.sectionId === inView : item.sectionId === 'case-studies' && pathname.startsWith('/case-studies');
   const currentKind = onHome ? 'location' : 'page';
