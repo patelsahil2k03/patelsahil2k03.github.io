@@ -18,6 +18,8 @@ Recorded only.
 
 **2026-11-23:** New order: hero, selected work, experience, research and recognition, projects, skills, about, notes, contact. Section ids unchanged; nav labels now Work, Experience, Research, Projects, About, Case studies, Resume, Email. Each statistic appears once.
 
+**2026-12-20:** Header label changed from Work to Case studies. On the homepage it still jumps to `#case-studies`; off the homepage it opens `/case-studies/`. Checked locally at 1440, 1024 and 375 in light and dark.
+
 ## Next action
 
 Propose (with a rendered mock-up) this reader-first order: Hero (fits one screen) > Selected work (case studies) > Experience (compact) > Research and recognition (publications and the top awards merged) > Skills (compact) > About (short) > Contact. Keep section ids and nav labels stable (nothing is renamed without a yes). Cap long lists (top five plus a link).
