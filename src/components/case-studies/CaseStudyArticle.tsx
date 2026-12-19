@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import type { CaseStudy } from '@/data/caseStudies';
@@ -119,8 +120,29 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
 
         <CaseStudyTableOfContents
           sections={sections}
-          extra={study.architectureDiagram ? [{ id: 'architecture', title: 'System architecture (Figure 2)' }] : []}
+          extra={
+            study.architectureDiagram
+              ? [{ id: 'architecture', title: `System architecture (Figure ${(study.figure ? 1 : 0) + (study.image ? 1 : 0) + 1})` }]
+              : []
+          }
         />
+
+        {study.image && (
+          <figure className="mt-10 border border-ev-rule bg-ev-figure p-4 sm:p-5">
+            <Image
+              src={study.image}
+              alt={study.imageCaption ?? study.title}
+              width={study.imageWidth ?? 1200}
+              height={study.imageHeight ?? 750}
+              sizes="(max-width: 760px) 100vw, 700px"
+              className="h-auto w-full border border-ev-rule object-contain"
+            />
+            <figcaption className="mt-3 max-w-[62ch] font-serif text-sm leading-relaxed text-ev-ink2">
+              <span className="font-sans font-semibold text-ev-ink">Figure {study.figure ? 2 : 1}.</span>{' '}
+              {study.imageCaption ?? study.title}
+            </figcaption>
+          </figure>
+        )}
 
         {study.architectureDiagram && (
           <section id="architecture" className="mt-12 scroll-mt-24" aria-labelledby="architecture-diagram-heading">
@@ -130,7 +152,9 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
             <figure>
               <CaseStudyDiagram definition={study.architectureDiagram} description={study.architectureCaption} />
               <figcaption className="mt-4 max-w-[62ch] font-serif text-sm leading-relaxed text-ev-ink2">
-                <span className="font-sans font-semibold text-ev-ink">Figure {study.figure ? 2 : 1}.</span>{' '}
+                <span className="font-sans font-semibold text-ev-ink">
+                  Figure {(study.figure ? 1 : 0) + (study.image ? 1 : 0) + 1}.
+                </span>{' '}
                 {study.architectureCaption ?? 'The full system architecture.'}
               </figcaption>
             </figure>

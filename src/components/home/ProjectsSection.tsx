@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, Plus } from 'lucide-react';
 import { projects, projectCategories, personalInfo, type Project } from '@/data';
@@ -32,6 +33,21 @@ function ProjectRecord({ p }: { p: Project }) {
           />
         )}
         <p className="mt-5 max-w-[70ch] font-mono text-xs leading-relaxed text-ev-muted">{p.technologies.join(' · ')}</p>
+        {p.image && (
+          <figure className="mt-5 max-w-sm border border-ev-rule bg-ev-figure p-3">
+            <Image
+              src={p.image}
+              alt={p.imageCaption ?? p.title}
+              width={p.imageWidth ?? 800}
+              height={p.imageHeight ?? 600}
+              sizes="(max-width: 640px) 100vw, 24rem"
+              className="h-auto w-full border border-ev-rule object-contain"
+            />
+            {p.imageCaption && (
+              <figcaption className="mt-2.5 font-serif text-xs leading-relaxed text-ev-ink2">{p.imageCaption}</figcaption>
+            )}
+          </figure>
+        )}
         {(p.longDescription || (p.metrics && p.metrics.length > 2)) && (
           <details className="group mt-3 max-w-[70ch]">
             <summary className="inline-flex min-h-[44px] cursor-pointer list-none items-center gap-1.5 font-sans text-sm font-semibold text-ev-accent">

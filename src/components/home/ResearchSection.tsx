@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, Plus } from 'lucide-react';
 import { CitedText } from '@/components/evidence/CitedText';
@@ -13,6 +14,27 @@ const dateKey = (d: string) => {
 const byCategoryNewest = (category: Achievement['category']) =>
   achievements.filter((a) => a.category === category).sort((x, y) => dateKey(y.date) - dateKey(x.date));
 const SHOWN_PER_GROUP = 2;
+
+function AchievementFigure({ a }: { a: Achievement }) {
+  const portrait = (a.imageHeight ?? 0) > (a.imageWidth ?? 1);
+  const maxClass = portrait ? 'max-w-[240px]' : 'max-w-[420px]';
+  const sizes = portrait ? '240px' : '420px';
+  return (
+    <figure className={`mt-4 ${maxClass} border border-ev-rule bg-ev-figure p-2.5`}>
+      <Image
+        src={a.image!}
+        alt={a.imageCaption ?? a.title}
+        width={a.imageWidth ?? 640}
+        height={a.imageHeight ?? 1387}
+        sizes={sizes}
+        className="h-auto w-full border border-ev-rule object-contain"
+      />
+      {a.imageCaption && (
+        <figcaption className="mt-2 font-serif text-xs leading-relaxed text-ev-ink2">{a.imageCaption}</figcaption>
+      )}
+    </figure>
+  );
+}
 
 const openGroups: { category: Achievement['category']; label: string }[] = [
   { category: 'award', label: 'Awards' },
@@ -44,6 +66,7 @@ function Entry({ a }: { a: Achievement }) {
           {a.metrics ? <> · <CitedText text={a.metrics} /></> : ''}
         </p>
         <p className="ev-prose mt-1.5 max-w-[68ch] font-serif text-[0.97rem] leading-relaxed text-ev-ink2"><CitedText text={a.description} /></p>
+        {a.image && <AchievementFigure a={a} />}
       </div>
     </li>
   );
@@ -89,6 +112,7 @@ export function ResearchSection() {
                   </Link>
                 )}
               </p>
+              {p.image && <AchievementFigure a={p} />}
               </div>
             </li>
           ))}

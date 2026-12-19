@@ -2,7 +2,7 @@
 
 The decision record for the redesign: what the site must do, what the evidence says, the options, and the one chosen. When a direction is approved, its tokens and rules are written to `DESIGN.md` at the repository root (read by the Impeccable skill) and this file keeps only the reasoning. Finding U-15 tracks the work.
 
-**Status (2026-11-23): option C (Evidence) chosen by the owner.** The binding direction contract (thesis, world, first viewport, form, finish) is the Impeccable surface brief `.impeccable/surfaces/src-app-page-tsx.md`. Agent's calls inside the option, recorded so the owner can check them: display face Bricolage Grotesque (condensed width), text face Literata, JetBrains Mono for numbers only; accent matplotlib `tab:blue` #1F77B4 (`tab:orange` only inside figures); ink band #0E1526 and paper #FBFBF9. Faces on Impeccable's default list (Lora, Newsreader, Space Grotesk, Inter as display) were ruled out. Not built yet.
+**Status (2026-11-24): option C (Evidence) chosen by the owner, built, and released (`7c0dce9`).** The binding direction contract (thesis, world, first viewport, form, finish) is the Impeccable surface brief `.impeccable/surfaces/src-app-page-tsx.md`, and the live tokens/rules live in `DESIGN.md`. Agent's calls inside the option, recorded so the owner can check them: display face Bricolage Grotesque (condensed width), text face Literata, JetBrains Mono for numbers only; accent matplotlib `tab:blue` #1F77B4 deepened to `#1C6BA3` (`tab:orange` only inside figures); ink band #0E1526 and paper #FBFBF9. Faces on Impeccable's default list (Lora, Newsreader, Space Grotesk, Inter as display) were ruled out.
 
 ## 1. What the site must do
 
