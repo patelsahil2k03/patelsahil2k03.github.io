@@ -18,6 +18,8 @@ Workflows moved to Node 22 and `npm ci` (released 2026-11-24).
 
 **2026-12-20:** Re-ran `npm outdated` and `npm audit`: `next@14.2.35` (latest `16.5.3`), `react@18.2.0` (latest `19.3.1`), `tailwindcss@3.4.14` (latest `4.3.5`), `mermaid@11.17.2` (latest `13.0.0`), `eslint@8.57.1` (latest `10.17.0`). `npm audit` reports 26 advisories (2 critical, 9 high, 13 moderate, 2 low), notably `next` and `dompurify` (via `mermaid`, which runs client-side on case-study articles).
 
+**2026-12-20 (after header release):** `npm outdated` still shows the same majors. `npm audit --omit=dev` reports 8 production advisories (2 critical, 3 high, 1 moderate, 2 low), all under `next` / nested `postcss` / `source-map-js`. The upgrade stays on its own branch; it is not mixed into a content or header release.
+
 ## Next action
 
 Create an isolated branch from `dev` (`upgrade/stack`) to upgrade `mermaid` (first, since it runs client-side), then `next`, `react`, `tailwindcss`, and `eslint`, gating each step with `npm run build`, `content_inventory.mjs`, and visual screenshots.

@@ -38,7 +38,6 @@ Specifications: images as WebP or JPG, under 500 KB, at 2× the displayed size; 
 |---|---|---|---|
 | C8 | Push the corrected GitHub profile README; bio, location, pins | Show the diff first | F-03 |
 | C11 | Framework upgrade on its own branch | After the redesign lands | F-11 |
-| C16 | Switch GitHub Pages to deploy from GitHub Actions only (today it also builds from the branch on every push) | Yes | H-04 |
 
 ## Answered
 
@@ -65,3 +64,4 @@ Specifications: images as WebP or JPG, under 500 KB, at 2× the displayed size; 
 | C2 Phone on the public site? | Email only; phone removed from the site (the LaTeX resume still lists it, see U-10) | Sahil, in session | 2026-11-23 |
 | C5 Visual direction | Option C, Evidence (contract in `.impeccable/surfaces/`) | Sahil, in session | 2026-11-23 |
 | Primary audience | Hiring managers and technical recruiters for AI/ML engineer roles (`PRODUCT.md`) | Sahil, in session | 2026-11-23 |
+| C16: switch GitHub Pages to GitHub Actions only | Done 2026-12-20: `build_type` is `workflow` | Agent, owner yes to recommended | 2026-12-20 |

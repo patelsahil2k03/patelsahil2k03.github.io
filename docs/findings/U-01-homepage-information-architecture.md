@@ -2,7 +2,7 @@
 
 | Priority | Status | Area | Owner | Opened | Updated |
 |---|---|---|---|---|---|
-| P1 | Done (released 2026-11-24) | ui | UI agent; Sahil (approve the order) | 2026-10-26 | 2026-11-23 |
+| P1 | Done (released 2026-11-24; Case studies header label released 2026-12-20) | ui | UI agent; Sahil (approve the order) | 2026-10-26 | 2026-12-20 |
 
 ## Finding
 
@@ -18,7 +18,7 @@ Recorded only.
 
 **2026-11-23:** New order: hero, selected work, experience, research and recognition, projects, skills, about, notes, contact. Section ids unchanged; nav labels now Work, Experience, Research, Projects, About, Case studies, Resume, Email. Each statistic appears once.
 
-**2026-12-20:** Header label changed from Work to Case studies. On the homepage it still jumps to `#case-studies`; off the homepage it opens `/case-studies/`. Checked locally at 1440, 1024 and 375 in light and dark.
+**2026-12-20:** Header label changed from Work to Case studies. On the homepage it still jumps to `#case-studies`; off the homepage it opens `/case-studies/`. Checked locally at 1440, 1024 and 375 in light and dark. Released on `main` as `1091c62`; live homepage and `/case-studies/` show Case studies.
 
 ## Next action
 

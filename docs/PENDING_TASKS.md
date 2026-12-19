@@ -21,16 +21,16 @@ A portfolio a hiring manager understands in a minute and trusts on a deeper read
 | 3 | Visual direction chosen | Owner picks an option; `PRODUCT.md` and the direction contract written | Sahil, then UI agent | Done 2026-11-23: option C (Evidence) |
 | 4 | Redesign built and measured | U-15 done: new hero, order, sections, visuals (U-14), before/after recorded, detector clean | UI agent | Done and released 2026-11-24 (`7c0dce9`): U-14, U-15, U-16, U-17 closed; detector 0 hits; final critique 25/36 with both remaining P1 decisions applied |
 | 5 | Accessibility and performance gate | U-07 and U-08 closed with a Lighthouse before/after | UI agent | Done 2026-11-24: live mobile 53 to 85, accessibility 100 |
-| 6 | Release | Commits approved, `dev` → `main` with a yes, live checks recorded | Release agent | Done 2026-12-20: M3 merged as `1718743`, Next.js deploy won, live checks passed |
+| 6 | Release | Commits approved, `dev` → `main` with a yes, live checks recorded | Release agent | Done 2026-12-20: M3 `1718743`; Case studies header `1091c62`; live checks passed |
 | 7 | Hosting and CI hygiene | Only the Next.js workflow deploys; actions on a current runtime | Sahil (setting), agent (workflows) | Done 2026-12-20: Node 24 actions live; Pages `build_type: workflow` |
 | 8 | Evidence upgraded | Owner-material figures that make the case move to `verified` (A1-A4), screenshots for the flagship studies (B1) | Sahil, then content agent | Open: B3 award photos wired 2026-12-20; B1 production screenshots still need owner inputs |
 | 9 | Framework upgrade | Next.js and audited dependencies current on their own branch, all gates green | UI agent | Open: F-11 (research done; `npm audit` lists 7 advisories in the current stack) |
 
 ### Needs the owner
-Everything only Sahil can supply (facts, files, decisions) is in **`OWNER_INPUTS.md`**, each with a recommendation and a default. Next for this repository: C16 (Pages source, H-04), C8 (push the profile README) and the A/B inputs that turn self-reported figures into verified ones. The credential cleanup in other repositories (F-09, F-10) is deferred by the owner: the keys are expired, and this repository's history holds none.
+Everything only Sahil can supply (facts, files, decisions) is in **`OWNER_INPUTS.md`**, each with a recommendation and a default. Next for this repository: C8 (push the profile README from a session in that clone) and the A/B inputs that turn self-reported figures into verified ones. The credential cleanup in other repositories (F-09, F-10) is deferred by the owner: the keys are expired, and this repository's history holds none.
 
 ### Agents can start now
-Bump the GitHub Actions to their Node 24 versions once the owner approves (H-04); extend `check_claims.py` to scan `src/components/` so a hard-coded figure is caught (F-29); research the framework upgrade path on a branch (F-11).
+Create `upgrade/stack` from `dev` and upgrade mermaid first, then Next.js, React, Tailwind and ESLint, with build, content inventory and screenshots at each step (F-11).
 
 ## Index
 
@@ -57,8 +57,8 @@ Bump the GitHub Actions to their Node 24 versions once the owner approves (H-04)
 | [F-22](findings/F-22-forecasting-figure-and-dating.md) | Forecasting model: dating and the 93.17% figure | P1 | Done on the site 2026-11-23 (labeled proof of concept, placed in the internship, note wording aligned) | Sahil | 2026-11-23 |
 | [F-28](findings/F-28-project-card-figures.md) | Project-card figures contradicted the public repository or were illustrative | P1 | Done on the site; lip-reading figures remain owner-material | Sahil | 2026-10-26 |
 | [F-31](findings/F-31-profile-drift-2026-11.md) | LinkedIn and Scholar had facts the site lacked or contradicted | P1 | Done on the site (released 2026-11-24); two details need the owner (A9) | Content agent; Sahil | 2026-11-23 |
-| [R-01](findings/R-01-word-resume-digiflux.md) | Word resume in the company format | P1 | Built and validated; awaiting the owner's read-through | Sahil | 2026-10-26 |
-| [U-01](findings/U-01-homepage-information-architecture.md) | Homepage order and length work against the one-minute case | P1 | Done (released 2026-11-24) | UI agent; Sahil (approve the order) | 2026-11-23 |
+| [R-01](findings/R-01-word-resume-digiflux.md) | Word resume in the company format | P1 | Built and validated; 2026-12-20 fact check found remaining ledger drift; awaiting the owner's read-through | Sahil | 2026-12-20 |
+| [U-01](findings/U-01-homepage-information-architecture.md) | Homepage order and length work against the one-minute case | P1 | Done (released 2026-11-24; Case studies header label released 2026-12-20) | UI agent; Sahil (approve the order) | 2026-12-20 |
 | [U-03](findings/U-03-hero-fit-and-template-tells.md) | Hero does not fit one screen and carries most of the template tells | P1 | Done (released 2026-11-24) | UI agent; Sahil (approve the rework against a mock-up) | 2026-11-23 |
 | [U-07](findings/U-07-accessibility-gaps.md) | Accessibility gaps found by code review | P1 | Done 2026-11-24 (released 2026-11-24): keyboard walk, contrast and reduced motion verified | UI agent | 2026-11-24 |
 | [U-14](findings/U-14-visual-case-studies.md) | Projects and case studies have no visuals | P1 | Done 2026-12-20: 10 system figures, 7 Mermaid architecture diagrams, 3 public-repo screenshots, and LinkedIn award/hackathon/certificate photos wired; client-masked production screenshots (B1) await owner | UI agent; Sahil (B1 screenshots) | 2026-12-20 |
